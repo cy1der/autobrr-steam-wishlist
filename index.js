@@ -50,6 +50,15 @@ const server = http.createServer(async (req, res) => {
     res.end();
     return;
   }
+  // Health check endpoints for liveliness testing.
+  if (
+    requestPath === "/health" || // AWS standard
+    requestPath === "/healthz" // GCP standard
+  ) {
+    res.writeHead(200);
+    res.end();
+    return;
+  }
 
   const useridMatch = requestPath.match(/^\/(\d+)\.txt$/);
   const userid = useridMatch?.[1] || "";
